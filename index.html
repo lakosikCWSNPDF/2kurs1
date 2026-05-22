@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rating Card</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card" id="rating-card">
+
+    <div class="star">
+      <img src="images/icon-star.svg" alt="">
+    </div>
+
+    <h1>How did we do?</h1>
+
+    <p>
+      Please let us know how we did with your support request.
+      All feedback is appreciated to help us improve our offering!
+    </p>
+
+    <div class="ratings">
+      <button class="rating-btn">1</button>
+      <button class="rating-btn">2</button>
+      <button class="rating-btn">3</button>
+      <button class="rating-btn">4</button>
+      <button class="rating-btn">5</button>
+    </div>
+
+    <button class="submit-btn" id="submit-btn">
+      SUBMIT
+    </button>
+
+  </div>
+
+  <div class="thank-card hidden" id="thank-card">
+
+    <div class="thank-icon">
+      <img src="images/illustration-thank-you.svg" alt="">
+    </div>
+
+    <div class="selected-rating" id="selected-rating">
+      You selected 4 out of 5
+    </div>
+
+    <h2>Thank you!</h2>
+
+    <p>
+      We appreciate you taking the time to give a rating.
+      If you ever need more support, don't hesitate to get in touch!
+    </p>
+
+  </div>
+
+  <script>
+
+    const buttons = document.querySelectorAll(".rating-btn");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const ratingCard = document.getElementById("rating-card");
+    const thankCard = document.getElementById("thank-card");
+
+    const selectedRating = document.getElementById("selected-rating");
+
+    let currentRating = 0;
+
+    buttons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        buttons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        currentRating = button.textContent;
+      });
+
+    });
+
+    submitBtn.addEventListener("click", () => {
+
+      if(currentRating === 0){
+        alert("Wybierz ocenę");
+        return;
+      }
+
+      selectedRating.textContent =
+        `You selected ${currentRating} out of 5`;
+
+      ratingCard.classList.add("hidden");
+      thankCard.classList.remove("hidden");
+
+    });
+
+  </script>
+
+</body>
+</html>
